@@ -1,10 +1,16 @@
 # MedAlert — Automated Tests (LumeStack QA Challenge)
 
+[![CI](https://github.com/Kevinspiller/medalert-e2e-playwright/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Kevinspiller/medalert-e2e-playwright/actions/workflows/ci.yml)
+![Playwright](https://img.shields.io/badge/Playwright-1.63-2EAD33?logo=playwright)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-5FA04E?logo=nodedotjs&logoColor=white)
+![Faker](https://img.shields.io/badge/Faker-test%20data-8B5CF6)
+
 This repository contains the end-to-end automated test suite for **MedAlert**, built as part of the **LumeStack QA technical challenge**. Tests are written with [Playwright](https://playwright.dev/) and organized by project (e.g., `nurse`, `doctor`, `patient`).
 
 ## 📦 Prerequisites
 
-- [Node.js](https://nodejs.org/) installed (LTS version recommended)
+- [Node.js](https://nodejs.org/) installed (22)
 - The MedAlert application running (e.g., `localhost:3000`)
 
 ## 🚀 Installation
