@@ -17,7 +17,7 @@ jobs:
           repository: LumeStack/medalert-app
           path: medalert-app
 
-       - name: Setup Node
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
