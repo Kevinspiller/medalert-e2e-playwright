@@ -8,7 +8,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout testes
+      - name: Checkout tests
         uses: actions/checkout@v4
 
       - name: Checkout MedAlert
@@ -26,22 +26,23 @@ jobs:
             package-lock.json
             medalert-app/package-lock.json
 
-      - name: Instalar dependências dos testes
+      - name: Install test dependencies
         run: npm ci
 
-      - name: Instalar dependências do MedAlert
+      - name: Install MedAlert dependencies
         run: npm ci
         working-directory: medalert-app
 
-      - name: Instalar browsers do Playwright
+      - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      - name: Rodar testes
+      - name: Run tests
         run: npx playwright test
         env:
           APP_DIR: ${{ github.workspace }}/medalert-app
+          TZ: America/Sao_Paulo
 
-      - name: Upload do relatório
+      - name: Upload test report
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

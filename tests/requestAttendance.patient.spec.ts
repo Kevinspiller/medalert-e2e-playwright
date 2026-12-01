@@ -7,7 +7,11 @@ test('Request nursing attendance', async ({ page }) => {
 
   const alertsCard = page.locator('.card').filter({ hasText: 'Alertas' });
 
-  const date = new Date();
+  const expectedDate = new Date().toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  });
 
   const expectedAlert = {
     severity: 'baixa',
@@ -23,7 +27,10 @@ test('Request nursing attendance', async ({ page }) => {
 
   const cells = row.locator('td');
 
-  await expect(cells.nth(0)).toContainText(date.toLocaleDateString());
+  await expect(cells.nth(0)).toHaveText(
+    new RegExp(`^${expectedDate} \\d{2}:\\d{2}$`)
+  );
+  
   await expect(cells.nth(1).locator('.sev')).toHaveClass(new RegExp(`sev-${expectedAlert.severity}`));
   await expect(cells.nth(2)).toHaveText(expectedAlert.message);
   await expect(cells.nth(3)).toContainText(expectedAlert.status);
