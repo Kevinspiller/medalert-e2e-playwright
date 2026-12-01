@@ -17,10 +17,10 @@ jobs:
           repository: LumeStack/medalert-app
           path: medalert-app
 
-      - name: Setup Node
+       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: 22
           cache: npm
           cache-dependency-path: |
             package-lock.json
